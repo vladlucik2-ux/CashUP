@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CashUp Подарки: демо-витрина подарков и NFT-карточек в стиле Telegram.">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>CashUp Подарки</title>
+<meta name="claude:search" content="Витрина магазина подарков в стиле Telegram. Каталог с примерами цен, корзина и готовый текст заказа для копирования. Без оплаты на сайте.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: шапка, сетка подарков, корзина снизу */
+:root{--bg:#f2f5fb;--card:#fff;--fg:#172033;--mute:#5f6b82;--accent:#2f6bea;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101522;--card:#1b2233;--fg:#eef1f8;--mute:#98a3bb;--accent:#6b9bff;--on:#0b1020}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101522;--card:#1b2233;--fg:#eef1f8;--mute:#98a3bb;--accent:#6b9bff;--on:#0b1020}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font-size:26px}h2{font-size:18px}p{color:var(--mute)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.item,#cart{background:var(--card);border-radius:14px;padding:14px}
+.item{text-align:center}.item i{font-size:48px;font-style:normal;display:block}
+.item span{display:block;color:var(--mute);margin:4px 0 10px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:var(--accent);color:var(--on);font-weight:600}
+button:disabled{opacity:.45}
+#cart{margin-top:16px}
+li{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+ul{padding:0}
+textarea{box-sizing:border-box;width:100%;font:inherit;background:var(--bg);color:var(--fg);border:0;border-radius:8px;padding:8px;margin-top:8px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:8px;padding-block:8px;z-index:2}
+nav button{flex:1;padding-inline:6px}
+section{scroll-margin-top:70px}
+#wallet{background:var(--card);border-radius:14px;padding:14px;margin-bottom:4px}
+#wallet b{font-size:24px;display:block;margin-bottom:8px}
+#wallet button{margin:0 4px 4px 0}
+#tabs{display:flex;gap:8px;margin-bottom:12px}#tabs button{flex:1;background:var(--card);color:var(--fg)}
+#tabs button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.item{animation:in .4s backwards;transition:transform .15s}.item:active{transform:scale(.95)}
+.item i{animation:float 2.4s ease-in-out infinite}
+.item.nft{color:#fff;background:linear-gradient(135deg,#5b2fc9,#c0328a,#2f6bea,#5b2fc9);background-size:300% 300%;animation:in .4s backwards,shine 6s linear infinite}
+.item.nft span{color:#fff}.item.nft button{background:#fff;color:#35167a}
+@keyframes in{from{opacity:.3;transform:translateY(12px)}}
+@keyframes float{50%{transform:translateY(-7px) rotate(5deg)}}
+@keyframes shine{50%{background-position:100% 100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:radial-gradient(circle at 15% 10%,rgba(155,92,255,.3),transparent 45%),radial-gradient(circle at 90% 35%,rgba(47,160,234,.3),transparent 45%),radial-gradient(circle at 30% 90%,rgba(255,92,170,.22),transparent 45%),radial-gradient(rgba(128,140,200,.35) 1.2px,transparent 1.6px) 0 0/26px 26px,var(--bg);background-attachment:fixed;min-height:100vh}
+.item{box-shadow:0 8px 20px rgba(20,20,60,.18);border:1px solid rgba(128,140,200,.3)}
+.item i{width:100%;max-width:130px;margin:0 auto 6px}.item i svg{display:block;width:100%}
+.item.nft,#modal{background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.22),transparent 60%),var(--bd);color:#fff}
+.item.nft{cursor:pointer}
+#modal{border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:18px;width:min(320px,calc(100% - 64px));text-align:center}
+#modal::backdrop{background:rgba(0,0,0,.65)}
+#modal svg{width:100%;max-width:220px}#modal p{color:#fff}
+.item.nft{position:relative;overflow:hidden;border-radius:18px}
+.item.nft em{position:absolute;top:8px;left:10px;font-style:normal;font-size:11px;background:rgba(0,0,0,.35);border-radius:20px;padding:2px 8px}
+#minfo{background:rgba(0,0,0,.28);border-radius:12px;padding:4px 12px;font-size:14px}
+#minfo span{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15);text-align:right}
+#minfo u{text-decoration:none;opacity:.75}#minfo small{display:block;padding:6px 0;opacity:.85}#modal{box-sizing:border-box;max-height:85%;overflow:auto}
+#mshop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+#modal #mshop button{margin:0;padding:8px 2px;font-size:12px;color:#fff;border:1px solid rgba(255,255,255,.5)}
+#modal #mart svg{max-width:150px}#modal button{background:#fff;color:#151515;margin:4px}
+.item i[role=button]{cursor:pointer}
+#modal{width:min(600px,calc(100% - 16px));max-width:none;max-height:94%;height:94%;padding:14px}
+#mshop,#modal #more{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px;margin-bottom:12px}
+#modal #mshop button,#modal #more button{margin:0;padding:6px;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:14px}
+#modal #mshop svg,#modal #more svg{display:block;width:100%;max-width:110px;margin:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>CashUp Подарки</h1>
+<p>Выбери подарок и отправь заказ продавцу. Цены здесь для примера.</p>
+<section id="wallet">
+Демо-кошелёк (не настоящие деньги)
+<b><span id="bal">0</span> ⭐</b>
+<button data-add="50">+50</button><button data-add="100">+100</button><button data-add="500">+500</button>
+</section>
+<nav aria-label="Меню">
+<button data-to="grid">Каталог</button>
+<button data-to="cart">Корзина <span id="count">0</span></button>
+<button data-to="help">Как заказать</button>
+</nav>
+<div id="tabs">
+<button data-f="all" aria-pressed="true">Все</button>
+<button data-f="gift" aria-pressed="false">Подарки</button>
+<button data-f="nft" aria-pressed="false">NFT (демо)</button>
+</div>
+<div id="grid" style="scroll-margin-top:70px"></div>
+<section id="cart">
+<h2>Корзина</h2>
+<ul id="list"></ul>
+<p id="total">Пока пусто.</p>
+<button id="pay" disabled>Оплатить (демо)</button>
+<button id="copy" disabled>Скопировать заказ</button>
+<p id="note" role="status"></p>
+<textarea id="text" rows="4" readonly hidden></textarea>
+</section>
+<section id="help">
+<h2>Как заказать</h2>
+<p>1. Добавь подарки в корзину.<br>2. Нажми «Скопировать заказ».<br>3. Отправь текст продавцу в Telegram.</p>
+</section>
+<dialog id="modal" aria-label="NFT">
+<div id="mart"></div><h2 id="mname"></h2><div id="minfo"></div>
+<h3>Мини-магазин: выбери фон</h3><div id="mshop"></div><h3>Другие NFT</h3><div id="more"></div><button id="mclose">Закрыть</button>
+</dialog>
+</main>
+<script>
+const gifts=[['🧸','Мишка',15],['💝','Сердце',15],['🌹','Роза',25],['🎁','Коробка',25],['🎂','Торт',50],['🚀','Ракета',50],['🏆','Кубок',100],['💎','Алмаз',100],
+['🐸','Неон-жаба',500,'Редкий'],['🦄','Космо-единорог',800,'Эпический'],['🐉','Ледяной дракон',1500,'Легендарный'],['👑','Золотая корона',2500,'Легендарный'],
+['🦊','Огненный лис',600,'Редкий'],['🐼','Панда-дзен',550,'Редкий'],['🐙','Глубинный осьминог',650,'Редкий'],['🦉','Ночная сова',700,'Редкий'],['🍀','Клевер удачи',500,'Редкий'],
+['🔮','Шар провидца',900,'Эпический'],['🛸','Летающая тарелка',950,'Эпический'],['🦋','Хрустальная бабочка',850,'Эпический'],['🐺','Лунный волк',1000,'Эпический'],['🤖','Кибер-бот',1100,'Эпический'],
+['🦅','Штормовой орёл',1600,'Легендарный'],['🔥','Вечное пламя',1800,'Легендарный'],['🪐','Кольца Сатурна',2000,'Легендарный'],['🦁','Царь-лев',2200,'Легендарный'],['🌌','Галактика',3000,'Легендарный'],
+['🐱','Неоновый кот',500,'Редкий'],
+['🐶','Пиксель-пёс',910,'Эпический'],
+['🐨','Сонный коала',1720,'Легендарный'],
+['🦩','Розовый фламинго',530,'Редкий'],
+['🐢','Морская черепаха',940,'Эпический'],
+['🐬','Дельфин',1750,'Легендарный'],
+['🦈','Акула',560,'Редкий'],
+['🐯','Тигр',970,'Эпический'],
+['🐧','Пингвин',1780,'Легендарный'],
+['🦔','Ёжик',590,'Редкий'],
+['🦚','Павлин',1000,'Эпический'],
+['🐳','Кит',1810,'Легендарный'],
+['🐝','Пчела',620,'Редкий'],
+['🍄','Мухомор',1030,'Эпический'],
+['🌵','Кактус',1840,'Легендарный'],
+['🌸','Сакура',650,'Редкий'],
+['💠','Кристалл',1060,'Эпический'],
+['🪄','Волшебная палочка',1870,'Легендарный'],
+['🎮','Геймпад',680,'Редкий'],
+['🎸','Гитара',1090,'Эпический'],
+['🧑‍🚀','Шлем астронавта',1900,'Легендарный'],
+['👽','Инопланетянин',710,'Редкий'],
+['👻','Призрак',1120,'Эпический'],
+['🎃','Тыква',1930,'Легендарный'],
+['⛄','Снеговик',740,'Редкий'],
+['☄️','Комета',1150,'Эпический']];
+const BG=[['Чёрный','#0b0b0d'],['Зелёный','#14663a'],['Коричневый','#4e2f1f'],['Оранжевый','#b4530a'],['Розовый','#b83270'],['Фиолетовый','#4c2388'],['Оникс Блэк','#23262e'],['Серый','#585d66'],['Медный','#8c4a2b']];
+gifts.filter(g=>g[3]).forEach((g,i)=>g[4]=BG[i%BG.length]);
+const label=g=>g[4]?`${g[1]} (фон ${g[4][0]})`:g[1];
+const SYM=['⭐','✦','❄','♥','☾','⚡','✿','♦','♣'];
+const num=i=>'#'+(1000+i*389%8999);
+function nftArt(e,i){
+  const c=SYM[i%SYM.length];let pat='';
+  [[8,38,.3],[13,58,.18]].forEach(([n,R,o],k)=>{for(let a=0;a<n;a++){const t=(a+k/2)*2*Math.PI/n;
+    pat+=`<text x="${60+R*Math.cos(t)}" y="${60+R*Math.sin(t)}" font-size="${k?7:10}" fill="#fff" fill-opacity="${o}" text-anchor="middle" dominant-baseline="central">${c}&#xFE0E;</text>`}});
+  return `<svg viewBox="-6 -6 132 132" aria-hidden="true"><defs><radialGradient id="glow${i}"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<circle cx="60" cy="60" r="55" fill="url(#glow${i})"/>${pat}<text x="60" y="62" font-size="56" text-anchor="middle" dominant-baseline="central" style="filter:drop-shadow(0 5px 4px rgba(0,0,0,.45))">${e}</text></svg>`;
+}
+function art(e,h,i){
+  const star=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#fff"/>`;
+  let rays='';for(let a=0;a<360;a+=30)rays+=`<path transform="rotate(${a} 60 56)" d="M60 56 54 4h12Z" fill="#fff" opacity=".13"/>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="g${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="hsl(${h} 95% 82%)"/><stop offset=".6" stop-color="hsl(${h} 75% 55%)"/><stop offset="1" stop-color="hsl(${h+40} 70% 30%)"/></radialGradient></defs>
+<circle cx="60" cy="56" r="52" fill="url(#g${i})" stroke="#ffe39a" stroke-width="3"/><circle cx="60" cy="56" r="44" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="2 6"/>${rays}
+<ellipse cx="60" cy="94" rx="30" ry="7" fill="#000" opacity=".25"/><text x="60" y="78" font-size="60" text-anchor="middle">${e}</text>
+${star(24,30,1)}${star(97,40,.7)}${star(88,86,.9)}${star(30,82,.5)}</svg>`;
+}
+const cart={};
+const $=id=>document.getElementById(id);
+gifts.forEach((g,i)=>{
+  const d=document.createElement('div');d.className=g[3]?'item nft':'item';d.style.animationDelay=i*30+'ms';const h=i*47%360;d.style.setProperty('--h',h);
+  d.innerHTML=`<i>${g[3]?nftArt(g[0],i):art(g[0],h,i)}</i>${g[3]?`<em>${num(i)}</em>`:''}<b>${g[1]}</b><span>${g[3]?g[3]+' · ':''}${g[2]} ⭐</span><button>В корзину</button>`;
+  d.querySelector('button').onclick=()=>{cart[i]=(cart[i]||0)+1;draw()};
+  if(g[3]){
+    d.style.setProperty('--bd',g[4][1]);
+    const pic=d.querySelector('i');pic.setAttribute('role','button');pic.tabIndex=0;pic.setAttribute('aria-label','Открыть '+g[1]);
+    pic.onkeydown=e=>{if(e.key==='Enter')open_(i,h)};
+    d.onclick=e=>{if(!e.target.closest('button:not([role])'))open_(i,h)};
+  }
+  $('grid').append(d);
+});
+document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView({behavior:'smooth'}));
+let bal=0,sum=0;
+try{bal=+localStorage.getItem('demoBal')||0}catch(e){}
+function setBal(v){bal=v;$('bal').textContent=v;try{localStorage.setItem('demoBal',v)}catch(e){}}
+setBal(bal);
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{setBal(bal+ +b.dataset.add);$('note').textContent=''});
+$('pay').onclick=()=>{
+  if(bal<sum){$('note').textContent=`Не хватает ${sum-bal} ⭐. Пополни демо-кошелёк.`;return}
+  setBal(bal-sum);for(const k in cart)delete cart[k];draw();
+  $('note').textContent='Демо-оплата прошла. Настоящего списания и заказа нет.';
+};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  const f=b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  [...$('grid').children].forEach(c=>c.hidden=f!=='all'&&c.classList.contains('nft')!==(f==='nft'));
+});
+const baseCount=gifts.length;
+function open_(i,h){
+  const g=gifts[i];
+  const paint=bg=>{
+    $('modal').style.setProperty('--bd',bg[1]);
+    $('minfo').innerHTML=[['Модель',g[1]],['Символ',SYM[i%SYM.length]+'\uFE0E'],['Фон',bg[0]],['Редкость',g[3]]].map(x=>`<span><u>${x[0]}</u>${x[1]}</span>`).join('')+'<small>Демо, не настоящий NFT</small>';
+  };
+  paint(g[4]);
+  $('mart').innerHTML=nftArt(g[0],i).replace(/glow\d+/g,'glowm');
+  $('mname').textContent=`${g[1]} ${num(i)}`;
+  $('mshop').innerHTML='';
+  BG.forEach((bg,n)=>{
+    const price=g[2]+n*25;
+    const b=document.createElement('button');
+    b.style.background=bg[1];
+    const tile=t=>nftArt(g[0],i).replace(/glow\d+/g,'glow'+n+'s')+`${bg[0]}<br>${t}`;
+    b.innerHTML=tile(price+' ⭐');
+    b.onclick=()=>{
+      let k=gifts.findIndex(x=>x[1]===g[1]&&x[2]===price&&x[4]===bg);
+      if(k<0)k=gifts.push([g[0],g[1],price,g[3],bg])-1;
+      cart[k]=(cart[k]||0)+1;draw();paint(bg);
+      b.innerHTML=tile('✓ в корзине');
+    };
+    $('mshop').append(b);
+  });
+  $('more').innerHTML='';
+  const all=gifts.slice(0,baseCount).map((x,k)=>k).filter(k=>gifts[k][3]&&k!==i);
+  const from=all.findIndex(k=>k>i);
+  for(let n=0;n<6;n++){
+    const k=all[(Math.max(from,0)+n)%all.length],x=gifts[k];
+    const b=document.createElement('button');
+    b.style.background=x[4][1];
+    b.innerHTML=nftArt(x[0],k).replace(/glow\d+/g,'glow'+k+'o')+`${x[1]}<br>${x[2]} ⭐`;
+    b.onclick=()=>open_(k,k*47%360);
+    $('more').append(b);
+  }
+  if(!$('modal').open)$('modal').showModal();
+  $('modal').scrollTop=0;
+}
+$('mclose').onclick=()=>$('modal').close();
+function draw(){
+  $('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+  $('list').innerHTML='';sum=0;const lines=[];
+  for(const [i,n] of Object.entries(cart)){
+    const g=gifts[i];sum+=g[2]*n;lines.push(`${label(g)} × ${n}`);
+    const li=document.createElement('li');
+    li.innerHTML=`<span>${g[0]} ${label(g)} × ${n}</span><button aria-label="Убрать один">−</button>`;
+    li.querySelector('button').onclick=()=>{if(--cart[i]<1)delete cart[i];draw()};
+    $('list').append(li);
+  }
+  $('total').textContent=sum?`Итого: ${sum} ⭐`:'Пока пусто.';
+  $('copy').disabled=$('pay').disabled=!sum;$('note').textContent='';$('copy').textContent='Скопировать заказ';$('text').hidden=true;
+  $('text').value=`Заказ:\n${lines.join('\n')}\nИтого: ${sum} ⭐`;
+}
+$('copy').onclick=async()=>{
+  $('text').hidden=false;
+  try{await navigator.clipboard.writeText($('text').value);$('copy').textContent='Скопировано'}
+  catch(e){$('text').select()}
+};
+</script>
+
+</body>
+</html>
